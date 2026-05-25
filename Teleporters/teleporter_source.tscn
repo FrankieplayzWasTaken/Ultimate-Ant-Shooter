@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bby44pun44uto"]
+
+[ext_resource type="Script" uid="uid://c3u76s131mu4" path="res://Teleporters/teleporter_source.gd" id="1_av0uu"]
+[ext_resource type="Texture2D" uid="uid://boe73r1u5ipfh" path="res://teleporter_source.png" id="2_wx00k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rel4d"]
+size = Vector2(16, 16)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_73yj1"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_ij6vw"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bjiki"]
+gradient = SubResource("Gradient_ij6vw")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nx4qs"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(6, 6, 0)
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="Shader" id="Shader_av0uu"]
+code = "shader_type canvas_item;
+render_mode blend_add, unshaded; 
+
+void vertex(){
+	
+}
+
+void fragment() {
+	COLOR.a = 0.5; 
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8h85c"]
+shader = SubResource("Shader_av0uu")
+
+[node name="Teleporter Source" type="Area2D" unique_id=566790840 node_paths=PackedStringArray("line", "sprite", "collision_shape", "particles")]
+script = ExtResource("1_av0uu")
+line = NodePath("Line2D")
+sprite = NodePath("Sprite2D")
+collision_shape = NodePath("CollisionShape2D")
+particles = NodePath("GPUParticles2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1765787213]
+shape = SubResource("RectangleShape2D_rel4d")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1811070092]
+modulate = Color(1, 1, 1, 0.5019608)
+texture_filter = 1
+texture = ExtResource("2_wx00k")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1749121930]
+material = SubResource("CanvasItemMaterial_73yj1")
+emitting = false
+amount = 30
+texture = SubResource("GradientTexture2D_bjiki")
+lifetime = 0.3
+one_shot = true
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_nx4qs")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=2128746517]
+z_index = 100
+material = SubResource("ShaderMaterial_8h85c")
+points = PackedVector2Array(0, 0, 0, 0)
+width = 3.0
+texture_mode = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://o2qhlyyvyceg"]
+
+[ext_resource type="Script" uid="uid://dfolhys1ok4p6" path="res://player.gd" id="1_f50pn"]
+[ext_resource type="PackedScene" uid="uid://chfleiib3fo06" path="res://lively_light.tscn" id="2_ij6vw"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ij6vw"]
+light_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_186t8"]
+radius = 6.0
+
+[sub_resource type="Gradient" id="Gradient_186t8"]
+offsets = PackedFloat32Array(0, 0.35, 0.58, 0.9, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.45490196, 0.85882354, 1, 1, 0.45490196, 0.85882354, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f50pn"]
+gradient = SubResource("Gradient_186t8")
+width = 14
+height = 14
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_f50pn"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_ij6vw"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ghijl"]
+gradient = SubResource("Gradient_ij6vw")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Curve" id="Curve_f50pn"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ij6vw"]
+curve = SubResource("Curve_f50pn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ghijl"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 3.5
+emission_ring_inner_radius = 2.0
+emission_ring_cone_angle = 90.0
+gravity = Vector3(0, 0, 0)
+color = Color(0.53333336, 1, 1, 0.26666668)
+alpha_curve = SubResource("CurveTexture_ij6vw")
+
+[node name="Player" type="CharacterBody2D" unique_id=847857543 node_paths=PackedStringArray("collision_shape")]
+material = SubResource("CanvasItemMaterial_ij6vw")
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_f50pn")
+collision_shape = NodePath("CollisionShape2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1943193850]
+shape = SubResource("CircleShape2D_186t8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=187816089]
+texture_filter = 1
+texture = SubResource("GradientTexture2D_f50pn")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=894263389]
+material = SubResource("CanvasItemMaterial_f50pn")
+amount = 30
+texture = SubResource("GradientTexture2D_ghijl")
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_ghijl")
+
+[node name="LivelyLight" parent="." unique_id=213060706 instance=ExtResource("2_ij6vw")]

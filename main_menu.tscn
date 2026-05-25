@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://e8hnvb5uur8g"]
+
+[ext_resource type="Script" uid="uid://knql1k135188" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="PackedScene" uid="uid://f2wvnbjiilpc" path="res://Maps/map.001.tscn" id="2_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://b551sv0tsyh1x" path="res://grox.jpg" id="3_fu7sn"]
+
+[node name="MainMenu" type="Control" unique_id=787820358 node_paths=PackedStringArray("continue_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+first_map = ExtResource("2_7vrkn")
+continue_button = NodePath("MenuButtons/ContunueButton")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1187817310]
+layout_mode = 0
+offset_right = 900.0
+offset_bottom = 650.0
+texture = ExtResource("3_fu7sn")
+expand_mode = 1
+
+[node name="MenuButtons" type="Control" parent="." unique_id=843466870]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -40.0
+offset_right = 50.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NewGameButton" type="Button" parent="MenuButtons" unique_id=180292851]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+text = "New Game
+"
+
+[node name="ContunueButton" type="Button" parent="MenuButtons" unique_id=1692532829]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Continue
+"
+
+[connection signal="pressed" from="MenuButtons/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="MenuButtons/ContunueButton" to="." method="_on_contunue_button_pressed"]

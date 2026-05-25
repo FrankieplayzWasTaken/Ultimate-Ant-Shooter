@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dn521dla33htk"]
+
+[ext_resource type="Script" uid="uid://b7aw54k7wvocd" path="res://EnergyBarrier/energy_barrier.gd" id="1_lf1hm"]
+[ext_resource type="Shader" uid="uid://dnm7nyn4ix8s4" path="res://EnergyBarrier/energy_barrier.gdshader" id="2_n76ue"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6so5e"]
+resource_local_to_scene = true
+size = Vector2(32, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lf1hm"]
+shader = ExtResource("2_n76ue")
+shader_parameter/segment_count = 4.0
+shader_parameter/pulse_offsets = Vector4(0.33445242, 0.6518788, 0.06882891, 0.9439337)
+shader_parameter/pulse_speeds = Vector4(2, 6, -4, -8)
+shader_parameter/wave_wiggles_speeds = Vector4(2.5, 4, 10, -8.8)
+
+[node name="EnergyBarrier" type="StaticBody2D" unique_id=1739594561 node_paths=PackedStringArray("collision_shape", "line")]
+collision_layer = 4
+script = ExtResource("1_lf1hm")
+collision_shape = NodePath("CollisionShape2D")
+line = NodePath("Line2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1173191425]
+position = Vector2(16, 0)
+shape = SubResource("RectangleShape2D_6so5e")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1338304016]
+material = SubResource("ShaderMaterial_lf1hm")
+points = PackedVector2Array(0, 0, 32, 0)
+width = 8.0
+texture_mode = 1

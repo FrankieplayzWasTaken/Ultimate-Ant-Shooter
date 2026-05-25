@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b76y4huw8wrtt"]
+
+[ext_resource type="Script" uid="uid://bj1ymmpjt1eyt" path="res://Conveyor/conveyor.gd" id="1_0w264"]
+[ext_resource type="Texture2D" uid="uid://duq1wdrang7ec" path="res://Conveyor/conveyor.png" id="1_d0x4l"]
+[ext_resource type="Shader" uid="uid://c04v8rohy1muq" path="res://Conveyor/conveyor.gdshader" id="2_1318w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x2q70"]
+resource_local_to_scene = true
+size = Vector2(33, 12)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vkvkj"]
+resource_local_to_scene = true
+shader = ExtResource("2_1318w")
+shader_parameter/speed = 2.5
+
+[node name="Conveyor" type="Area2D" unique_id=768257523 node_paths=PackedStringArray("collision_shape", "line")]
+script = ExtResource("1_0w264")
+length = 33
+collision_shape = NodePath("CollisionShape2D")
+line = NodePath("Line2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=902987777]
+position = Vector2(16.5, 0)
+shape = SubResource("RectangleShape2D_x2q70")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1261893282]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_vkvkj")
+points = PackedVector2Array(0, 0, 33, 0)
+width = 12.0
+texture = ExtResource("1_d0x4l")
+texture_mode = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

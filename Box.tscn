@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://fs7ux4vmpbie"]
+
+[ext_resource type="Script" uid="uid://dnm8bnss67egd" path="res://box.gd" id="1_0bkxv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xnmj"]
+size = Vector2(7.9, 7.9)
+
+[sub_resource type="Gradient" id="Gradient_0bkxv"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jm3vu"]
+gradient = SubResource("Gradient_0bkxv")
+width = 8
+height = 8
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_0bkxv"]
+polygon = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+
+[node name="Box" type="CharacterBody2D" unique_id=864653552 node_paths=PackedStringArray("collision_shape")]
+collision_layer = 3
+script = ExtResource("1_0bkxv")
+collision_shape = NodePath("CollisionShape2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1915066674]
+shape = SubResource("RectangleShape2D_6xnmj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1587817419]
+light_mask = 2
+texture_filter = 1
+texture = SubResource("GradientTexture2D_jm3vu")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=2000623802]
+occluder = SubResource("OccluderPolygon2D_0bkxv")

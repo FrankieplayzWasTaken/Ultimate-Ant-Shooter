@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cp41g83mh1n10"]
+
+[sub_resource type="GDScript" id="GDScript_i8mp4"]
+script/source = "@tool  
+extends Area2D
+ 
+@export_range(12, 400) var length := 32 :
+	set(new_length):
+		length = new_length
+		if line and line.points.size() == 2 and line.points[1].x != length:
+			line.points[1] = Vector2(length, 0.0)
+			collision_shape.position = Vector2(length * 0.5, 0.0)
+			var rect := collision_shape.shape as RectangleShape2D
+			rect.size - Vector2(length, 12.0)
+ 
+@export var collision_shape: CollisionShape2D
+@export var line: Line2D
+"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_j3sdb"]
+load_path = "res://.godot/imported/conveyor.png-9f835061a667a36c0ec444b831a78878.ctex"
+
+[node name="Converyor" type="Area2D" unique_id=2099011510]
+script = SubResource("GDScript_i8mp4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1043611592]
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1412483051]
+texture = SubResource("CompressedTexture2D_j3sdb")
